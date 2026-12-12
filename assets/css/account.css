@@ -1,0 +1,797 @@
+/* ==========================================================================
+   تنسيقات لوحة حساب المشترك (account.php) - منصة عقاراتي
+   تم الحفاظ على نفس المتغيرات والألوان والتخطيط بالكامل
+   ========================================================================== */
+
+/* تعريف متغيرات الألوان الأساسية للموقع */
+:root {
+    --navy: #1a3c5e;
+    --navy-dark: #112840;
+    --gold: #f0c040;
+    --gold-hover: #e0ae28;
+    --bg-light: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --success-bg: #ecfdf5;
+    --success-text: #065f46;
+    --danger-bg: #fef2f2;
+    --danger-text: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+}
+
+/* إعادة الضبط الأساسية */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* تنسيق جسم الصفحة */
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2f7 0%, #f8fafc 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* الشريط العلوي الثابت */
+.top-navbar {
+    background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: #fff;
+    padding: 14px 24px;
+    box-shadow: 0 4px 14px rgba(17, 40, 64, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+
+.brand span.accent {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #f9fafb;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    transition: background 0.2s ease, color 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.nav-link:hover {
+    background: rgba(240, 192, 64, 0.18);
+    color: var(--gold);
+}
+
+/* زر تسجيل الخروج في الشريط العلوي */
+.nav-link.logout {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #fff;
+}
+
+.nav-link.logout:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #fecaca;
+}
+
+/* حاوية الصفحة الرئيسية */
+.page-container {
+    max-width: 1180px;
+    margin: 26px auto 48px;
+    padding: 0 18px;
+}
+
+/* بطاقة ترويسة الحساب والصورة الشخصية */
+.account-header-card {
+    background: linear-gradient(120deg, var(--navy) 0%, #24527a 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(26, 60, 94, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    border: 1px solid rgba(240, 192, 64, 0.25);
+}
+
+.avatar-zone {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* الإطار الدائري لصورة الحساب */
+.avatar-circle {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background-color: var(--navy-dark);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-placeholder-icon {
+    width: 44px;
+    height: 44px;
+    color: var(--gold);
+}
+
+.avatar-upload-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* زر اختيار الملف المخصص */
+.file-label {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px dashed var(--gold);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.file-label:hover {
+    background: rgba(240, 192, 64, 0.2);
+}
+
+input[type="file"].hidden-file {
+    display: none;
+}
+
+/* الأزرار الأساسية (الذهبي، الكحلي، والحذف) */
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-gold:hover {
+    background: var(--gold-hover);
+    transform: translateY(-1px);
+}
+
+.btn-navy {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-navy:hover {
+    background: var(--navy-dark);
+}
+
+.btn-outline-danger {
+    background: transparent;
+    color: var(--danger-text);
+    border: 1px solid #fca5a5;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-outline-danger:hover {
+    background: var(--danger-bg);
+}
+
+/* الإحصائيات السريعة في ترويسة الحساب */
+.quick-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.stat-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 10px 16px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.stat-pill .num {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.stat-pill .lbl {
+    font-size: 0.82rem;
+    color: #e5e7eb;
+}
+
+/* شريط التبويبات للتنقل بين الأقسام */
+.switcher-bar {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.tab-btn {
+    flex: 1 1 160px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: #f9fafb;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    border-color: var(--navy);
+    background: #f1f5f9;
+}
+
+.tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 4px 12px rgba(26, 60, 94, 0.22);
+}
+
+.tab-btn.active .count-chip {
+    background: var(--gold);
+    color: var(--navy-dark);
+}
+
+.count-chip {
+    background: #e5e7eb;
+    color: var(--text-main);
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* تنبيهات النجاح والخطأ */
+.alert {
+    padding: 13px 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 0.94rem;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid #a7f3d0;
+}
+
+.alert-error {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid #fecaca;
+}
+
+/* ألواح الأقسام المخفية والنشطة */
+.section-panel {
+    display: none;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.22s ease;
+}
+
+.section-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 1.2rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* شبكة بطاقات حجوزاتي */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.item-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(26, 60, 94, 0.07);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(26, 60, 94, 0.14);
+}
+
+.item-media {
+    position: relative;
+    width: 100%;
+    height: 165px;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.item-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.item-media-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    background: #f8fafc;
+}
+
+.booking-id-pill {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.item-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+}
+
+.item-badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.item-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.item-location {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.item-price {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--navy);
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 10px;
+    text-align: center;
+}
+
+/* صندوق إرسال التحويل المالي */
+.transfer-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.transfer-box-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* تنبيه قفل العنصر أثناء مراجعة التحويل */
+.locked-notice {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.receipt-preview-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.receipt-thumb-sm {
+    width: 48px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+/* ملخص اعتماد الشراء ونقل الملكية */
+.approved-summary {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ملخص قفل الإيجار */
+.rent-lock-summary {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-meta-box {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* نماذج الإدخال */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+label.field-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-main);
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(26, 60, 94, 0.12);
+}
+
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+/* الجداول والشارات */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+}
+
+table.data-table th {
+    background: #f8fafc;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-align: right;
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+table.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+table.data-table tr:hover td {
+    background: #fafbfd;
+}
+
+.thumb-img {
+    width: 62px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background: #f3f4f6;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-sale { background: #e0f2fe; color: #075985; }
+.badge-rent { background: #fef3c7; color: #92400e; }
+.badge-pending { background: var(--warn-bg); color: var(--warn-text); }
+.badge-confirmed { background: var(--success-bg); color: var(--success-text); }
+.badge-cancelled { background: var(--danger-bg); color: var(--danger-text); }
+
+.resell-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.resell-form input[type="number"] {
+    width: 115px;
+    padding: 6px 8px;
+    font-size: 0.84rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 36px 18px;
+    color: var(--text-muted);
+}
+
+.empty-state p {
+    margin-bottom: 14px;
+    font-size: 0.98rem;
+}
+
+/* صندوق محادثة الدعم التقني */
+.messenger-box {
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.messenger-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.messenger-messages {
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 78%;
+}
+
+.msg-row.supplier { align-self: flex-start; }
+.msg-row.admin { align-self: flex-end; }
+
+.msg-bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.93rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.msg-row.supplier .msg-bubble {
+    background: var(--navy);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.msg-row.admin .msg-bubble {
+    background: #fff;
+    color: var(--text-main);
+    border: 1px solid #d1d5db;
+    border-bottom-left-radius: 4px;
+}
+
+.msg-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    padding: 0 4px;
+}
+
+.messenger-form {
+    background: #fff;
+    border-top: 1px solid var(--border-color);
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.messenger-form textarea {
+    min-height: 54px;
+    max-height: 140px;
+    flex: 1;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .account-header-card { padding: 18px; }
+    .msg-row { max-width: 92%; }
+}

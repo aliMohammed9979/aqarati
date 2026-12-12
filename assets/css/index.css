@@ -1,0 +1,325 @@
+/* ==========================================================================
+   تنسيقات الصفحة الرئيسية (index.php) - منصة عقاراتي
+   تم الحفاظ على نفس الألوان والخطوط والحركات وتجاوب الشاشات بالكامل
+   ========================================================================== */
+
+/* إعادة الضبط الأساسية للعناصر */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* تنسيق جسم الصفحة والخلفية المتدرجة المتحركة */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  background-image: linear-gradient(-45deg, #f5f5f5, #e3edf7, #fff4d3, #e8f4ee);
+  background-size: 400% 400%;
+  animation: pageBackground 18s ease infinite;
+}
+
+/* حركة تدرج الخلفية المستمرة */
+@keyframes pageBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* مؤشر الكتابة المتحرك لشعار الموقع وعنوان الواجهة */
+.typing-cursor::after {
+  content: '|';
+  display: inline-block;
+  margin-right: 4px;
+  color: #f0c040;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+/* حركة وميض المؤشر */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* الشريط العلوي الثابت (Header) */
+header {
+  background-color: #1a3c5e;
+  color: #fff;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* شعار الموقع باللون الذهبي */
+.logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #f0c040;
+  letter-spacing: 1px;
+}
+
+/* قائمة الروابط في الشريط العلوي */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+nav ul li a:hover {
+  color: #f0c040;
+}
+
+/* قسم البانر الرئيسي (Hero Section) */
+.hero {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65);
+}
+
+/* النصوص المتمركزة فوق صورة البانر */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  text-align: center;
+  color: #fff;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.hero-text a {
+  background-color: #f0c040;
+  color: #1a3c5e;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.hero-text a:hover {
+  background-color: #d4a800;
+}
+
+/* شريط البحث السريع */
+.search-section {
+  background: #fff;
+  padding: 25px 40px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.search-section input,
+.search-section select {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  min-width: 180px;
+  font-family: inherit;
+}
+
+.search-section button {
+  background-color: #1a3c5e;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.search-section button:hover {
+  background-color: #25527e;
+}
+
+/* عنوان قسم العقارات المميزة */
+.section-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a3c5e;
+  margin: 45px 0 25px;
+}
+
+/* شبكة عرض بطاقات العقارات المميزة */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 0 50px 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* بطاقة العقار الفردية */
+.property-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.property-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+/* تفاصيل البطاقة */
+.card-info {
+  padding: 15px;
+}
+
+.card-info h3 {
+  font-size: 1.1rem;
+  color: #1a3c5e;
+  margin-bottom: 6px;
+}
+
+.card-info .location {
+  font-size: 0.88rem;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.card-info .price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f0c040;
+}
+
+.card-info .badge {
+  display: inline-block;
+  background: #e8f0fb;
+  color: #1a3c5e;
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+/* قسم من نحن */
+.about-section {
+  background: #1a3c5e;
+  color: #fff;
+  padding: 50px 50px;
+  text-align: center;
+}
+
+.about-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #f0c040;
+}
+
+.about-section p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #cdd9e8;
+}
+
+/* تذييل الصفحة (Footer) */
+footer {
+  background: #111f2e;
+  color: #aaa;
+  padding: 30px 50px;
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  color: #f0c040;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.social-links a:hover {
+  color: #fff;
+}
+
+footer p {
+  font-size: 0.85rem;
+}
+
+/* التجاوب مع الشاشات الصغيرة والهواتف */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 15px 20px;
+    gap: 10px;
+  }
+  nav ul {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero {
+    height: 350px;
+  }
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+  .search-section {
+    flex-direction: column;
+  }
+  .properties-grid {
+    padding: 0 20px 30px;
+  }
+}

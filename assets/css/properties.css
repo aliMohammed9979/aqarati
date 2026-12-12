@@ -1,0 +1,440 @@
+/* ==========================================================================
+   تنسيقات صفحة عرض العقارات والحجز (properties.php) - منصة عقاراتي
+   تم الحفاظ على نفس التصميم والألوان وتوزيع الشبكة بدقة تامة
+   ========================================================================== */
+
+/* إعادة الضبط الأساسية */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* تنسيق جسم الصفحة والخلفية المتحركة */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(-45deg, #f5f5f5, #e3edf7, #fff4d3, #e8f4ee);
+  background-size: 400% 400%;
+  animation: pageBackground 18s ease infinite;
+}
+
+@keyframes pageBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* مؤشر الكتابة المتحرك لشعار عقاراتي */
+.typing-cursor::after {
+  content: '|';
+  display: inline-block;
+  margin-right: 4px;
+  color: #f0c040;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* الشريط العلوي (Header) */
+header {
+  background-color: #1a3c5e;
+  color: #fff;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #f0c040;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: #f0c040;
+}
+
+/* قسم البحث والتصفية أعلى الصفحة */
+.search-section {
+  background: #fff;
+  padding: 22px 40px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  flex-wrap: wrap;
+}
+
+.search-section input,
+.search-section select {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  min-width: 220px;
+  font-family: inherit;
+}
+
+.search-section button {
+  background-color: #1a3c5e;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.search-section button:hover {
+  background-color: #25527e;
+}
+
+/* الحاوية الرئيسية للمحتوى */
+.container {
+  width: 92%;
+  max-width: 1360px;
+  margin: 35px auto 50px;
+  flex: 1;
+}
+
+/* رسالة تنبيه الخطأ */
+.notice-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ترويسة القسم وعداد العقارات */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #dce4ec;
+}
+
+.section-heading h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a3c5e;
+  position: relative;
+}
+
+.section-heading h2::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  right: 0;
+  width: 70px;
+  height: 3px;
+  background-color: #f0c040;
+}
+
+.count-badge {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1a3c5e;
+  background: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* شبكة عرض العقارات (4 أعمدة على الشاشات الكبيرة) */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1150px) {
+  .properties-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .properties-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .properties-grid { grid-template-columns: 1fr; }
+}
+
+/* بطاقة العقار */
+.property-item {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.property-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(26, 60, 94, 0.15);
+}
+
+/* صندوق صورة العقار والشارات العلوية */
+.item-image-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.2;
+  background-color: #eef2f6;
+  overflow: hidden;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.item-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.property-item:hover .item-image-box img {
+  transform: scale(1.05);
+}
+
+/* شارة رقم العقار */
+.item-id-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #1a3c5e;
+  color: #f0c040;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* شارة نوع العرض (للبيع / للإيجار) */
+.item-type-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #f0c040;
+  color: #1a3c5e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* محتوى البطاقة النصي */
+.item-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+}
+
+.item-location {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #d4a800;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.item-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1a3c5e;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.item-description {
+  font-size: 0.86rem;
+  color: #666;
+  line-height: 1.55;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3.8em;
+}
+
+/* صندوق السعر */
+.item-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1a3c5e;
+  background-color: #f8fafc;
+  padding: 7px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.item-price span {
+  color: #d4a800;
+}
+
+/* صف إدخال مدة الإيجار بالأيام */
+.rent-days-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  color: #1a3c5e;
+  font-weight: 700;
+}
+
+.rent-days-row input {
+  width: 78px;
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* زر الحجز والاستئجار الذهبي */
+.btn-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  background-color: #f0c040;
+  color: #1a3c5e;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-book:hover {
+  background-color: #d4a800;
+  transform: translateY(-1px);
+}
+
+/* المعلومات الإضافية أسفل البطاقة (المالك والتاريخ) */
+.item-extra-info {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.item-extra-info i {
+  color: #1a3c5e;
+  margin-left: 4px;
+}
+
+/* حالة عدم وجود عقارات مطابقة */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: #fff;
+  padding: 50px 20px;
+  border: 1px dashed #ccc;
+  border-radius: 10px;
+}
+
+.empty-state i {
+  font-size: 2.5rem;
+  color: #f0c040;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  color: #1a3c5e;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  color: #666;
+  font-size: 0.92rem;
+}
+
+/* تذييل الصفحة */
+footer {
+  background: #111f2e;
+  color: #aaa;
+  padding: 25px 50px;
+  text-align: center;
+}
+
+footer p {
+  font-size: 0.85rem;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 15px 20px;
+    gap: 10px;
+  }
+  nav ul {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .search-section input {
+    min-width: 100%;
+  }
+}
